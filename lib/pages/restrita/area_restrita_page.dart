@@ -6,7 +6,7 @@ import 'package:dynacontrol_app/pages/adm/cmv_fornecedor_page.dart';
 import 'package:dynacontrol_app/pages/adm/fluxo_caixa_entradas_page.dart';
 import 'package:dynacontrol_app/pages/adm/fluxo_caixa_saidas_page.dart';
 import 'package:dynacontrol_app/pages/adm/contas_pagar_page.dart';
-
+import 'package:dynacontrol_app/pages/adm/vendas_vendedores.dart';
 
 class AreaRestritaPage extends StatelessWidget {
   const AreaRestritaPage({super.key});
@@ -145,6 +145,24 @@ class AreaRestritaPage extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                 builder: (context) => const ContasPagarPage(),
+                ),
+               );
+              },
+             ),
+            ),
+            Card(
+             child: ListTile(
+               leading: const Icon(Icons.attach_money),
+               title: const Text('Desempenho dos vendedores'),
+               subtitle: const Text(
+               'Desempenho dos vendedores do dia',
+                ),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () {
+                Navigator.push(
+                context,
+                MaterialPageRoute(
+                builder: (context) => const VendasVendedores(),
                 ),
                );
               },
