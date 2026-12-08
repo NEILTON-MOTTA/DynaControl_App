@@ -2,6 +2,6 @@
 
 git add .
 pause
-git commit -m "Re-organizacao do codigo-16/10/2026"
+git commit -m "Versao - 08/12/2026"
 pause
 git push

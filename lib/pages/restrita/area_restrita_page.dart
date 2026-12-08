@@ -7,6 +7,7 @@ import 'package:dynacontrol_app/pages/adm/fluxo_caixa_entradas_page.dart';
 import 'package:dynacontrol_app/pages/adm/fluxo_caixa_saidas_page.dart';
 import 'package:dynacontrol_app/pages/adm/contas_pagar_page.dart';
 import 'package:dynacontrol_app/pages/adm/vendas_vendedores.dart';
+import 'package:dynacontrol_app/pages/backup/backup_page.dart';
 
 class AreaRestritaPage extends StatelessWidget {
   const AreaRestritaPage({super.key});
@@ -20,6 +21,8 @@ class AreaRestritaPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+
+          // Inventário de produtos
           Card(
             child: ListTile(
               leading: const Icon(Icons.inventory),
@@ -30,7 +33,7 @@ class AreaRestritaPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                   builder: (_) => const MenuprodutosPage(
+                    builder: (_) => const MenuprodutosPage(
                       modoInventario: true,
                     ),
                   ),
@@ -38,136 +41,166 @@ class AreaRestritaPage extends StatelessWidget {
               },
             ),
           ),
-         Card(
-          child: ListTile(
-            leading: const Icon(Icons.attach_money),
-            title: const Text('Faturamento'),
-            subtitle: const Text('Relatório diário de vendas'),
-            trailing: const Icon(
-            Icons.arrow_forward_ios,
-            size: 16,
-            ),
-            onTap: () {
-            Navigator.push(
-            context,
-            MaterialPageRoute(
-            builder: (context) => const AdmPage(),
-            ),
-            );
-           },
-          ),
-         ),
+
+          // Faturamento
           Card(
-             child: ListTile(
-                leading: const Icon(Icons.analytics),
-                title: const Text('Comparativo CMV X Compras'),
-                subtitle: const Text(
-                'Comparativo entre custo do produto vendido e compras',
-      ),
-                trailing: const Icon(
+            child: ListTile(
+              leading: const Icon(Icons.attach_money),
+              title: const Text('Faturamento'),
+              subtitle: const Text('Relatório diário de vendas'),
+              trailing: const Icon(
                 Icons.arrow_forward_ios,
                 size: 16,
               ),
-                onTap: () {
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const CmvPage(),
-                ),
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AdmPage(),
+                  ),
                 );
               },
             ),
           ),
-           Card(
-             child: ListTile(
-               leading: const Icon(Icons.account_balance_wallet),
-               title: const Text('CMV x Pagamento Fornecedor'),
-               subtitle: const Text(
-               'Comparativo entre CMV e pagamentos a fornecedores',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
+
+          // Comparativo CMV X Compras
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.analytics),
+              title: const Text('Comparativo CMV X Compras'),
+              subtitle: const Text(
+                'Comparativo entre custo do produto vendido e compras',
+              ),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+              ),
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const CmvFornecedorPage(),
-                ),
-               );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CmvPage(),
+                  ),
+                );
               },
-             ),
             ),
-            Card(
-             child: ListTile(
-               leading: const Icon(Icons.attach_money),
-               title: const Text('Fluxo de Caixa - (Entradas)'),
-               subtitle: const Text(
-               'Resumo de recebimentos',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
+          ),
+
+          // CMV x Pagamento Fornecedor
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.account_balance_wallet),
+              title: const Text('CMV x Pagamento Fornecedor'),
+              subtitle: const Text(
+                'Comparativo entre CMV e pagamentos a fornecedores',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const FluxoCaixaEntradasPage(),
-                ),
-               );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CmvFornecedorPage(),
+                  ),
+                );
               },
-             ),
             ),
-            Card(
-             child: ListTile(
-               leading: const Icon(Icons.attach_money),
-               title: const Text('Fluxo de Caixa - (saidas)'),
-               subtitle: const Text(
-               'lista de saidas do caixa',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
+          ),
+
+          // Fluxo de Caixa - Entradas
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.attach_money),
+              title: const Text('Fluxo de Caixa - (Entradas)'),
+              subtitle: const Text('Resumo de recebimentos'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const FluxoCaixaSaidasPage(),
-                ),
-               );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const FluxoCaixaEntradasPage(),
+                  ),
+                );
               },
-             ),
             ),
-            Card(
-             child: ListTile(
-               leading: const Icon(Icons.attach_money),
-               title: const Text('Contas a Pagar'),
-               subtitle: const Text(
-               'Boletos a pagar na data de hoje',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
+          ),
+
+          // Fluxo de Caixa - Saídas
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.attach_money),
+              title: const Text('Fluxo de Caixa - (saidas)'),
+              subtitle: const Text('lista de saidas do caixa'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const ContasPagarPage(),
-                ),
-               );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const FluxoCaixaSaidasPage(),
+                  ),
+                );
               },
-             ),
             ),
-            Card(
-             child: ListTile(
-               leading: const Icon(Icons.attach_money),
-               title: const Text('Desempenho dos vendedores'),
-               subtitle: const Text(
-               'Desempenho dos vendedores do dia',
-                ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
+          ),
+
+          // Contas a Pagar
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.attach_money),
+              title: const Text('Contas a Pagar'),
+              subtitle: const Text(
+                'Boletos a pagar na data de hoje',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
                 Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => const VendasVendedores(),
-                ),
-               );
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ContasPagarPage(),
+                  ),
+                );
               },
-             ),
             ),
+          ),
+
+          // Desempenho dos vendedores
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.attach_money),
+              title: const Text('Desempenho dos vendedores'),
+              subtitle: const Text(
+                'Desempenho dos vendedores do dia',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const VendasVendedores(),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          // Monitoramento de Backup
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.backup),
+              title: const Text('Monitoramento de Backup'),
+              subtitle: const Text(
+                'Histórico de backups e espaço disponível no HD',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const BackupPage(),
+                  ),
+                );
+              },
+            ),
+          ),
 
         ],
       ),

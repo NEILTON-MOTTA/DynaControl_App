@@ -116,7 +116,7 @@ class PrincipalPage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => const AreaRestritaPage(),
+                     builder: (_) => const AreaRestritaPage(),
                     ),
                   );
                 },

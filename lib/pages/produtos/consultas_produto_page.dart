@@ -160,6 +160,7 @@ void initState() {
                           const SizedBox(height: 12),
 
                           Text('Código: ${produto!.codigo}'),
+                          Text('Código do Fabricante: ${produto!.codfabricante}'),
                           Text('Fabricante: ${produto!.fabricante}'),
                           Text('Segmento: ${produto!.segmento}'),
                           Text('Estoque: ${produto!.qtde.toStringAsFixed(0)}'),
